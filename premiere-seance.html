@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Votre première séance à 70 € — Auroé Massage, Signes (83)</title>
-<meta name="description" content="Nouveau à Signes : votre première séance de massage chez Auroé Massage, Mode Découverte 1h à 70 €. Réservation en ligne sur Planity.">
+<meta name="description" content="Nouveau à Signes : votre première séance de massage chez Auroé Massage, Mode Découverte 1h à 70 €. Réservation en ligne.">
 <!-- Page réservée aux publicités Meta : ne pas indexer -->
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -169,6 +169,15 @@ body{ background:var(--creme-deep); overflow-x:clip; }
 .lp-final h2{ font-size:clamp(30px,4vw,44px); }
 .lp-final-offer{ font-size:17px; color:var(--encre-soft); margin-bottom:26px; }
 .lp-final-offer strong{ color:var(--encre); font-weight:600; }
+.lp-calendly{
+  max-width:1000px;
+  margin:24px auto 12px;
+  scroll-margin-top:16px;
+}
+@media (max-width:760px){
+  /* Pleine largeur : le calendrier a besoin d'au moins 320px */
+  .lp-calendly{ margin-left:-16px; margin-right:-16px; }
+}
 .lp-contact{
   display:flex; justify-content:center; gap:12px; flex-wrap:wrap;
   margin-top:28px;
@@ -275,9 +284,9 @@ body{ background:var(--creme-deep); overflow-x:clip; }
           Une heure rien que pour vous, dans un cocon calme et chaleureux, pour relâcher
           <span class="ink-highlight ink-highlight-sauge">les tensions accumulées</span> et repartir plus léger·e.
         </p>
-        <a href="https://www.planity.com/auroe-massage-83870-signes" target="_blank" rel="noopener"
+        <a href="#reserver"
            class="btn btn-primary btn-block-mobile" data-cta="hero">Réserver ma première séance</a>
-        <p class="cta-note">✦ Réservation en ligne sur Planity</p>
+        <p class="cta-note">✦ Réservation en ligne en quelques clics</p>
       </div>
 
       <div class="hero-media">
@@ -333,7 +342,7 @@ body{ background:var(--creme-deep); overflow-x:clip; }
           <span class="offre-meta">1h de massage</span>
         </div>
         <p class="offre-desc">Votre toute première séance chez Auroé Massage. On prend le temps de comprendre ce dont votre corps a besoin, et je mélange les techniques adaptées pour vous faire sentir la différence dès cette rencontre.</p>
-        <a href="https://www.planity.com/auroe-massage-83870-signes" target="_blank" rel="noopener"
+        <a href="#reserver"
            class="btn btn-primary btn-block-mobile" data-cta="milieu">Réserver ma première séance</a>
       </div>
     </div>
@@ -491,7 +500,7 @@ body{ background:var(--creme-deep); overflow-x:clip; }
         <div class="faq-answer">
           <!-- Repris de index.html : à confirmer -->
           <p>Je masse du mardi au samedi de 10h00 à 19h00. Toutes les disponibilités sont visibles en
-            temps réel sur Planity.</p>
+            temps réel dans <a href="#reserver">le calendrier de réservation</a>.</p>
         </div>
       </div>
     </div>
@@ -503,10 +512,18 @@ body{ background:var(--creme-deep); overflow-x:clip; }
       <p class="lp-sep" aria-hidden="true" style="margin-bottom:18px;">✦ ✦ ✦</p>
       <h2>Votre corps vous attend.</h2>
       <p class="lp-final-offer">Pour votre première séance : <strong>le Mode Découverte, 1h, 70&nbsp;€</strong>.</p>
-      <a href="https://www.planity.com/auroe-massage-83870-signes" target="_blank" rel="noopener"
-         class="btn btn-primary btn-block-mobile" data-cta="final">Réserver ma première séance</a>
-      <p class="cta-note">Réservation sécurisée et gratuite sur Planity.</p>
+      <p class="cta-note">Choisissez votre créneau directement dans le calendrier.</p>
+    </div>
 
+    <div class="lp-calendly" id="reserver">
+      <!-- Début de widget en ligne Calendly -->
+      <div class="calendly-inline-widget" data-url="https://calendly.com/eva-boucourt/massage-decouverte" style="min-width:320px;height:700px;"></div>
+      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+      <!-- Fin de widget en ligne Calendly -->
+    </div>
+    <p class="cta-note">Le calendrier ne s'affiche pas&nbsp;? <a href="https://calendly.com/eva-boucourt/massage-decouverte" target="_blank" rel="noopener">Ouvrez-le dans un nouvel onglet</a>.</p>
+
+    <div class="cta-final-inner">
       <div class="lp-contact">
         <a href="tel:+33646882089" class="btn btn-ghost btn-small" data-contact="Telephone">Appeler le +33 6 46 88 20 89</a>
         <a href="https://instagram.com/auroemassage" target="_blank" rel="noopener" class="btn btn-ghost btn-small" data-contact="Instagram">Instagram @auroemassage</a>
@@ -533,7 +550,7 @@ body{ background:var(--creme-deep); overflow-x:clip; }
 
 <!-- ================= BOUTON COLLANT (mobile) ================= -->
 <div class="lp-sticky" id="lpSticky" aria-hidden="true">
-  <a href="https://www.planity.com/auroe-massage-83870-signes" target="_blank" rel="noopener"
+  <a href="#reserver"
      class="btn btn-primary" data-cta="sticky" tabindex="-1">Réserver ma première séance · 70&nbsp;€</a>
 </div>
 
@@ -543,9 +560,19 @@ body{ background:var(--creme-deep); overflow-x:clip; }
   document.querySelectorAll('[data-cta]').forEach(function (link) {
     link.addEventListener('click', function () {
       if (typeof fbq === 'function') {
-        fbq('track', 'Schedule', { content_name: 'Mode Decouverte', content_category: link.dataset.cta });
+        fbq('trackCustom', 'ClicReserver', { content_name: 'Mode Decouverte', content_category: link.dataset.cta });
       }
     });
+  });
+  // Schedule : uniquement quand le rendez-vous est réellement confirmé dans Calendly
+  window.addEventListener('message', function (e) {
+    if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') {
+      if (typeof fbq === 'function') {
+        fbq('track', 'Schedule', { content_name: 'Mode Decouverte', content_category: 'calendly' });
+      }
+      // Page de remerciement (court délai pour laisser partir l'événement Meta)
+      setTimeout(function () { window.location.href = '/premiere-seance-merci.html'; }, 1000);
+    }
   });
   document.querySelectorAll('[data-contact]').forEach(function (link) {
     link.addEventListener('click', function () {
@@ -555,11 +582,11 @@ body{ background:var(--creme-deep); overflow-x:clip; }
     });
   });
 
-  // ---------- Bouton collant : visible quand aucun autre bouton Réserver n'est à l'écran ----------
+  // ---------- Bouton collant : visible quand ni bouton Réserver ni calendrier n'est à l'écran ----------
   (function () {
     var sticky = document.getElementById('lpSticky');
     var stickyLink = sticky.querySelector('a');
-    var inlineCtas = document.querySelectorAll('[data-cta="hero"], [data-cta="milieu"], [data-cta="final"]');
+    var inlineCtas = document.querySelectorAll('[data-cta="hero"], [data-cta="milieu"], #reserver');
     if (!('IntersectionObserver' in window)) {
       sticky.classList.add('is-shown');
       return;
